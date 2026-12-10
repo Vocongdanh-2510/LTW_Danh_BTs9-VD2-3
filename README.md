@@ -10,40 +10,40 @@
 ```mermaid
 erDiagram
     ROLES ||--o{ USERS : "has"
-    USERS ||--o{ PRODUCTS : "owns (1-N)"
+    USERS ||--o{ PRODUCTS : "owns"
     ROLES {
-        bigint id PK "IDENTITY"
-        varchar(30) name UK "NOT NULL (ROLE_USER, ROLE_ADMIN)"
+        bigint id PK
+        varchar name UK
     }
     USERS {
-        bigint id PK "IDENTITY"
-        varchar(50) username UK "NOT NULL, INDEX"
-        varchar(150) email UK "NOT NULL, INDEX"
-        varchar(255) password "NOT NULL (BCrypt)"
-        nvarchar(500) full_name "Ho ten"
-        varchar(500) images "Avatar URL"
-        bit enabled "NOT NULL"
-        datetime2 created_at "NOT NULL"
-        bigint role_id FK "NOT NULL -> roles(id)"
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar password
+        nvarchar full_name
+        varchar images
+        bit enabled
+        datetime2 created_at
+        bigint role_id FK
     }
     PRODUCTS {
-        bigint id PK "IDENTITY"
-        nvarchar(500) name "NOT NULL, INDEX"
-        nvarchar(2000) description "Mo ta"
-        decimal(18_2) price "NOT NULL"
-        varchar(1000) image_url "secure_url|public_id"
-        datetime2 created_at "NOT NULL"
-        bigint user_id FK "NOT NULL -> users(id)"
+        bigint id PK
+        nvarchar name
+        nvarchar description
+        decimal price
+        varchar image_url
+        datetime2 created_at
+        bigint user_id FK
     }
     OTP_TOKENS {
-        bigint id PK "IDENTITY"
-        varchar(150) email "NOT NULL, INDEX"
-        varchar(100) otp_hash "NOT NULL (BCrypt)"
-        varchar(30) type "NOT NULL, INDEX (REGISTER | RESET_PASSWORD)"
-        datetime2 expires_at "NOT NULL"
-        int attempts "NOT NULL"
-        bit used "NOT NULL"
-        datetime2 created_at "NOT NULL"
+        bigint id PK
+        varchar email
+        varchar otp_hash
+        varchar type
+        datetime2 expires_at
+        int attempts
+        bit used
+        datetime2 created_at
     }
 ```
 
@@ -134,7 +134,7 @@ SQL Server (webst9)  |  Gmail SMTP  |  Cloudinary
 project-vd2-vd3/
 ├── .env                                    # Cấu hình DB webst9, SERVER_PORT=8081, SMTP, Cloudinary
 ├── .gitignore                              # Loại trừ .env, target/, IDE files
-├── pom.xml                                 # Maven: Spring Boot 4.2.0, MapStruct 1.6.3, Layout Dialect, Cloudinary
+├── pom.xml                                 # Maven: Spring Boot 4.2.0 (4.2.x GA mới nhất), MapStruct 1.6.3, Layout Dialect, Cloudinary
 ├── README.md                               # Báo cáo thiết kế & danh sách chức năng
 └── src/main/
     ├── java/vn/iotstar/
@@ -192,7 +192,9 @@ project-vd2-vd3/
         ├── application.properties
         ├── static/
         │   ├── css/app.css
-        │   └── images/avatar-default.png
+        │   └── images/
+        │       ├── avatar-default.png
+        │       └── user.png
         └── templates/
             ├── auth/
             │   ├── forgot-password.html
@@ -224,10 +226,12 @@ project-vd2-vd3/
 - **User:** username `user01` / email `user01@gmail.com` / password `123456` (`ROLE_USER`)
 
 ### Cấu hình `.env` & Khởi chạy
-1. Điền đầy đủ thông số trong `project-vd2-vd3/.env`:
-   - `DB_USERNAME`, `DB_PASSWORD` (hoặc cấu hình Windows Auth `integratedSecurity=true`).
+1. Kết nối tới SQL Server Instance `MSI\MSSQLSERVER01` (hoặc `localhost` nếu dùng default instance), database **`webst9`**. Điền đầy đủ thông số trong `project-vd2-vd3/.env`:
+   - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` (hoặc cấu hình Windows Auth `integratedSecurity=true`).
    - `MAIL_USERNAME`, `MAIL_PASSWORD` (Gmail App Password để gửi OTP).
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (để upload/xóa ảnh sản phẩm).
+
+> **Lưu ý về xử lý lỗi `/error`:** Spring Boot `BasicErrorController` tự động ánh xạ `/error` tới `templates/error.html` (tránh xung đột mapping với `ErrorController` tùy biến trên Spring Boot 4). Ảnh mặc định `avatar-default.png` và `user.png` đã được đặt sẵn trong `src/main/resources/static/images/`.
 2. Chạy ứng dụng:
    ```bash
    mvn spring-boot:run
