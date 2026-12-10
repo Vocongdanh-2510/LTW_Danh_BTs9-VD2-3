@@ -134,12 +134,13 @@ SQL Server (webst9)  |  Gmail SMTP  |  Cloudinary
 project-vd2-vd3/
 ├── .env                                    # Cấu hình DB webst9, SERVER_PORT=8081, SMTP, Cloudinary
 ├── .gitignore                              # Loại trừ .env, target/, IDE files
-├── pom.xml                                 # Maven: Spring Boot 4.2.0 (4.2.x GA mới nhất), MapStruct 1.6.3, Layout Dialect, Cloudinary
+├── pom.xml                                 # Maven: Spring Boot 4.2.0 (Java 21 LTS), MapStruct 1.6.3, Layout Dialect, Cloudinary
 ├── README.md                               # Báo cáo thiết kế & danh sách chức năng
 └── src/main/
     ├── java/vn/iotstar/
     │   ├── ProjectVd2Vd3Application.java     # Entry point Spring Boot
     │   ├── config/
+    │   │   ├── BrowserLauncher.java        # Tự động mở trình duyệt khi app khởi động xong
     │   │   ├── CloudinaryConfig.java       # Bean Cloudinary từ .env
     │   │   ├── DataInitializer.java        # Seed ROLE_USER, ROLE_ADMIN, admin & user01
     │   │   ├── EncodingConfig.java         # CharacterEncodingFilter UTF-8
@@ -236,7 +237,7 @@ project-vd2-vd3/
    ```bash
    mvn spring-boot:run
    ```
-3. Truy cập `http://localhost:8081`.
+3. Trình duyệt mặc định sẽ **tự động mở** tại `http://localhost:8081` ngay sau khi ứng dụng khởi động xong (thông qua `BrowserLauncher`).
 
 ---
 
