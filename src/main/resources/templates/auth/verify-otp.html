@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Xác nhận OTP - IOTSTAR SHOP</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <form th:action="@{/verify-otp}" th:object="${verifyOtpDTO}" method="post">
+            <h1>Xác nhận OTP</h1>
+
+            <div th:if="${success}" class="alert success" th:text="${success}"></div>
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert error">
+                <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+            </div>
+
+            <label>Email</label>
+            <input type="email" th:field="*{email}" required>
+
+            <label>OTP 6 số</label>
+            <input th:field="*{otp}" maxlength="6" inputmode="numeric" required>
+
+            <button class="button full" type="submit">Xác nhận</button>
+        </form>
+
+        <form th:action="@{/resend-register-otp}" method="post" class="mt">
+            <input type="hidden" name="email" th:value="${verifyOtpDTO.email}">
+            <button class="button secondary full" type="submit">Gửi lại OTP</button>
+        </form>
+
+        <p class="mt"><a th:href="@{/login}">Quay lại Login</a></p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error - IOTSTAR SHOP</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Có lỗi xảy ra</h1>
+        <p th:text="${message ?: 'Đã xảy ra lỗi không mong muốn.'}">Error</p>
+        <a class="button" th:href="@{/}">Về trang chủ</a>
+    </div>
+</div>
+</body>
+</html>

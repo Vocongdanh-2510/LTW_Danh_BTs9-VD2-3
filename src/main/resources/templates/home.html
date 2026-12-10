@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+<main class="container" layout:fragment="content">
+    <h1>Dashboard</h1>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <p th:if="${#authorization.expression('isAuthenticated()')}">
+        Xin chào <strong th:text="${#authentication.principal.fullName}">User</strong>!
+    </p>
+    <div class="cards">
+        <div class="card">
+            <h3>Total Users</h3>
+            <strong th:text="${userCount}">0</strong>
+        </div>
+        <div class="card">
+            <h3>Total Products</h3>
+            <strong th:text="${productCount}">0</strong>
+        </div>
+    </div>
+    <div class="quick-links">
+        <a class="button" th:href="@{/products}">Quản lý Products</a>
+        <a class="button" th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/users}">Quản lý Users</a>
+    </div>
+</main>
+</body>
+</html>

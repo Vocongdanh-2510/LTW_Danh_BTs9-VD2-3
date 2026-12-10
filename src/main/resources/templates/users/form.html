@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${mode == 'create' ? 'Thêm User' : 'Sửa User'}">User</title>
+</head>
+<body>
+<main class="container" layout:fragment="content">
+    <div class="form-card">
+        <form th:object="${userDTO}" method="post" accept-charset="UTF-8"
+              th:action="${mode == 'create'} ? @{/users/create} : @{/users/edit/{id}(id=${userDTO.id})}">
+            <h1 th:text="${mode == 'create' ? 'Thêm User' : 'Sửa User'}"></h1>
+
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert error">
+                <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+            </div>
+
+            <label>Username</label>
+            <input th:field="*{username}">
+            <small class="error-text" th:errors="*{username}"></small>
+
+            <label>Email</label>
+            <input type="email" th:field="*{email}">
+            <small class="error-text" th:errors="*{email}"></small>
+
+            <label>Họ tên</label>
+            <input th:field="*{fullName}">
+            <small class="error-text" th:errors="*{fullName}"></small>
+
+            <label>Avatar URL</label>
+            <input th:field="*{images}" placeholder="/images/avatar-default.png">
+
+            <label>Role</label>
+            <select th:field="*{roleName}">
+                <option value="ROLE_USER">USER</option>
+                <option value="ROLE_ADMIN">ADMIN</option>
+            </select>
+
+            <label style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" th:field="*{enabled}" style="width:auto; margin:0;"> Enabled
+            </label>
+
+            <div class="mt">
+                <button class="button" type="submit">Lưu</button>
+                <a class="button secondary" th:href="@{/users}">Hủy</a>
+            </div>
+        </form>
+        <p th:if="${mode == 'create'}" class="note mt">Mật khẩu mặc định của user do Admin tạo: <b>123456</b>.</p>
+    </div>
+</main>
+</body>
+</html>
