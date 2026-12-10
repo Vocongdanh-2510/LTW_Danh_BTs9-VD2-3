@@ -16,7 +16,10 @@
     <description>Hop nhat Vi du 2 &amp; Vi du 3 - Custom Login, OTP Mail, CRUD User &amp; Product, Cloudinary</description>
 
     <properties>
-        <java.version>26</java.version>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
         <mapstruct.version>1.6.3</mapstruct.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
